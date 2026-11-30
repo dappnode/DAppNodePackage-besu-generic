@@ -20,5 +20,10 @@
     "homepage": "https://github.com/hyperledger/besu"
   },
   "name": "hoodi-besu.dnp.dappnode.eth",
+  "nodes": {
+    "besu": {
+      "network": "hoodi"
+    }
+  },
   "version": "0.1.8"
 }

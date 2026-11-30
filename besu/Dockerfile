@@ -23,16 +23,19 @@ ENV BESU_RPC_WS_HOST=0.0.0.0 \
     STAKER_SCRIPTS_URL=https://github.com/dappnode/staker-package-scripts/releases/download/${STAKER_SCRIPTS_VERSION}
 
 ADD ${STAKER_SCRIPTS_URL}/execution_tools.sh /etc/profile.d/
+ADD ${STAKER_SCRIPTS_URL}/node_status_tools.sh /etc/profile.d/
 
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
+COPY node-status.sh /usr/local/bin/node-status
 
 USER root
 
 # curl install throws error in ARM64 arch. It should not prevent build
-RUN apt-get update && apt-get --no-install-recommends --yes install curl && apt-get clean || true
+RUN apt-get update && apt-get --no-install-recommends --yes install curl jq && apt-get clean || true
 
 RUN mkdir ${DATA_DIR} && chown -R besu:besu ${DATA_DIR} && \
-    chmod +rx /usr/local/bin/entrypoint.sh /etc/profile.d/execution_tools.sh
+    chmod +rx /usr/local/bin/entrypoint.sh /usr/local/bin/node-status /etc/profile.d/execution_tools.sh && \
+    chmod +r /etc/profile.d/node_status_tools.sh
 
 # This env changes the variant
 # Placed at the end to regenerate the least amount of layers

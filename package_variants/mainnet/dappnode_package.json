@@ -20,5 +20,10 @@
     "homepage": "https://github.com/hyperledger/besu"
   },
   "name": "besu.public.dappnode.eth",
+  "nodes": {
+    "besu": {
+      "network": "mainnet"
+    }
+  },
   "version": "1.2.18"
 }
