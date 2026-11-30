@@ -22,6 +22,10 @@ This package by default uses the newer BONSAI storage structure. You can switch 
 
 This DAppNode package uses the Besu Execution Client. 
 
+# Node status
+
+The package reports Besu's sync phase (snap sync state download, healing, chain download, waiting for the consensus client) to the DAppNode dashboard through its Docker healthcheck, which prints one JSON status line. The script is `besu/node-status.sh`, installed in the image as `/usr/local/bin/node-status`. Its test is `test/node_status_test.sh`: run `sh test/node_status_test.sh` with a clone of `dappnode/staker-package-scripts` next to this repository, or point `NODE_STATUS_TOOLS` at its `scripts/node_status_tools.sh`.
+
 # License
 
 This repository is offered under the Apache 2.0 license. See LICENSE for details.
